@@ -1,0 +1,22 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+SQLAlchemy==2.0.36
+alembic==1.14.0
+python-multipart==0.0.19
+Pillow==11.0.0
+opencv-python-headless==4.11.0.86
+PyYAML==6.0.2
+# Keep the NumPy ceiling platform-independent for the Starter's validation and
+# ONNX smoke-test baseline. Ultralytics 8.4 also supports the YOLO26 family.
+numpy>=1.23,<2.0.0
+ultralytics==8.4.115
+# Ultralytics segment val imports pycocotools.mask when save_json=True.
+# Keep the lower bound aligned with the pinned Ultralytics extra metadata.
+pycocotools>=2.0.7
+onnx>=1.17.0
+onnxruntime==1.27.0
+onnxscript==0.7.0
+onnx_ir==0.2.1
+ml_dtypes==0.5.4
+httpx==0.28.1

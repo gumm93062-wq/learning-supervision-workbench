@@ -1,0 +1,16 @@
+workbench.example.com {
+    basic_auth {
+        operator {$WORKBENCH_PASSWORD_HASH}
+    }
+
+    @backend path /api /api/* /health /healthz
+    handle @backend {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    handle {
+        root * /srv/workbench/frontend/dist
+        try_files {path} /index.html
+        file_server
+    }
+}
